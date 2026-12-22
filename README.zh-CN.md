@@ -1,72 +1,95 @@
-# Antigravity File Cards（文件快捷卡片插件）
+<div align="center">
 
-[![Built with Google Antigravity](https://img.shields.io/badge/Built%20with-Google%20Antigravity-4285F4?logo=google&logoColor=white)](https://antigravity.google/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+<img src="assets/logo.svg" width="96" height="96" alt="Antigravity File Cards Logo">
 
-[English](./README.md) | [简体中文](./README.zh-CN.md)
+# Antigravity 文件卡片（File Cards）
 
-一个为 **Google Antigravity** 打造的 **MCP App** 插件：在 agy 输出结果时，直接在对话中内嵌渲染美观的**交互式文件卡片**，右侧提供 **「📁 打开所在文件夹」** 和 **「打开预览」** 快捷按钮，让你一键直达 Windows 文件资源管理器 / macOS Finder，无需每次都被迫跳进内置 Diff 对比视图。
+**一款用于 Google Antigravity 的 MCP App 插件：在对话回复中直接渲染交互式文件卡片，支持一键定位资源管理器 / Finder 与打开预览。**
 
-## 为什么做这个插件？
+[![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-Plugin-4285F4?style=flat-square&logo=google&logoColor=white)](https://antigravity.google)
+[![AGY MCP App](https://img.shields.io/badge/AGY-MCP%20App%20%2B%20Rule-818cf8?style=flat-square)](https://antigravity.google/docs/plugins)
+[![License: MIT](https://img.shields.io/badge/License-MIT-34d399?style=flat-square)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Install](https://img.shields.io/badge/Install-Zero%20Dependencies-ec4899?style=flat-square)](#安装方式)
+[![Version](https://img.shields.io/badge/Version-1.0.0-6366f1?style=flat-square)](plugin.json)
 
-平时用 Antigravity 生成报告、文档、脚本或修改代码后，点击回复里的普通文件链接默认会打开内置的 Diff/预览界面；如果你想直接去 Windows 文件资源管理器里把文件发给别人、或用外部软件打开，非常麻烦。
+[English](README.md) · **简体中文**
 
-**File Cards** 利用 Antigravity 原生支持的 **MCP Apps**（`text/html;profile=mcp-app`）+ 内置全局规则完美解决了这个问题：
+</div>
 
-- **对话内嵌文件卡片**：自动跟随 Antigravity 深色 / 浅色主题，点击静默生效无多余弹窗干扰。
-- **一键定位到文件管理器**：
-  - **Windows**：调用 `explorer.exe /select,"<文件路径>"`，直接弹出资源管理器并高亮选中目标文件
-  - **macOS**：调用 `open -R "<文件路径>"`，在 Finder 中高亮定位
-  - **Linux**：调用 `xdg-open "<所在目录>"`
-- **一键打开预览**：调用 Antigravity 侧边栏文件预览（`com.google.antigravity/toggle-aux-pane`），若当前视图不支持侧边栏预览则自动回退使用系统默认程序打开。
-- **零依赖即插即用**：仓库已预打包 `dist/server.mjs` 和 `dist/app.html`，克隆后**无需运行 `npm install`**（只需本机已安装 Node.js 18+）。
-- **全局自动触发**：插件内置 `rules/AGENTS.md`，每次 agy 创建、修改或生成关键交付文件并汇报结果时，会自动展示文件卡片。
+---
 
-## 环境要求
+## 简介
 
-- [Google Antigravity](https://antigravity.google/)（桌面端 / IDE / CLI）
-- [Node.js](https://nodejs.org/) v18 及以上
+当 **Google Antigravity** 帮你创建或修改文件（Markdown 报告、文档、脚本、源码等）时，点击普通文件链接默认会跳转到内置的代码 / Diff 视图。但很多时候，你只想直接跳到 **Windows 资源管理器** 或 **macOS Finder** 里选中这个文件，方便发送、外部分析或打开所在目录。
 
-## 安装方式（零依赖）
+**Antigravity File Cards**（`file-cards`）基于 Antigravity 原生 **MCP Apps**（`text/html;profile=mcp-app`）与内置全局规则（`rules/AGENTS.md`）实现，在聊天回复底部直接渲染适配深浅色主题的交互式文件卡片。
 
-直接将仓库克隆到 Antigravity 的全局插件目录即可：
+## 核心功能
 
-### Windows（PowerShell）
+- **对话内嵌交互式文件卡片**：通过 `show_file_cards` 工具在对话中直接渲染自适应深色 / 浅色主题的文件卡片。
+- **一键打开所在文件夹并选中文件**：直接调用系统原生文件管理器高亮定位目标文件。
+- **一键打开预览**：优先在 Antigravity 侧边栏打开文件预览（`com.google.antigravity/toggle-aux-pane`），不支持时自动回退到系统默认应用打开。
+- **内置规则自动触发**：自带 `rules/AGENTS.md`，每当 Antigravity 创建、修改或定位关键交付文件时自动附带文件卡片，无需每次手动提醒。
+- **零依赖开箱即用**：仓库已预打包 `dist/server.mjs` 和单文件 `dist/app.html`，克隆即用，无需执行 `npm install`。
+
+## 跨平台支持
+
+| 操作系统 | 打开所在文件夹行为 | 打开预览行为 |
+| :--- | :--- | :--- |
+| **Windows** | `explorer.exe /select,"<file>"`（直接高亮选中该文件） | Antigravity 侧边栏预览（回退：系统默认应用） |
+| **macOS** | `open -R "<file>"`（在 Finder 中高亮显示该文件） | Antigravity 侧边栏预览（回退：系统默认应用） |
+| **Linux** | `xdg-open "<parent-dir>"`（打开文件所在目录） | Antigravity 侧边栏预览（回退：系统默认应用） |
+
+## 安装方式
+
+> 需要 **Google Antigravity**（桌面端 / IDE / CLI）及 **Node.js >= 18**。
+
+### 方式一：通过 Antigravity CLI 一键安装（推荐）
+
+```bash
+agy plugin install https://github.com/lishi-J/antigravity-file-cards
+```
+
+### 方式二：手动克隆（零依赖）
+
+**Windows（PowerShell）：**
 
 ```powershell
 git clone https://github.com/lishi-J/antigravity-file-cards.git "$env:USERPROFILE\.gemini\config\plugins\file-cards"
 ```
 
-### macOS / Linux
+**macOS / Linux：**
 
 ```bash
 git clone https://github.com/lishi-J/antigravity-file-cards.git ~/.gemini/config/plugins/file-cards
 ```
 
-克隆完成后，Antigravity 在下一轮对话会自动加载插件（如需在桌面端 **Plugins → Installed** 页面立即看到，重启一次 Antigravity 即可）。
+安装完成后，Antigravity 会在下一轮对话自动加载插件；如果想立刻在 **Customizations → Plugins** 列表中看到它，重启一次桌面端即可。
 
 ## 使用方法
 
-安装后全自动生效，无需额外配置：
+装好后插件会**自动生效**：
 
-1. 正常让 Antigravity 帮你生成文档、报告、脚本或修改代码。
-2. 任务完成输出最终结果时，会自动在对话中渲染出文件卡片。
-3. 点击卡片右侧按钮：
-   - **📁 打开所在文件夹**：直接在系统文件管理器中定位并选中该文件。
-   - **打开预览**：在 Antigravity 侧边栏打开文件预览。
+1. 让 Antigravity 创建、编辑或生成任意报告、文档、脚本或源码文件；
+2. 任务结束时，Antigravity 会自动调用 `show_file_cards` 在回复中渲染文件卡片；
+3. 点击卡片上的按钮：
+   - **打开所在文件夹（Reveal in Folder）**：在资源管理器 / Finder 中直接定位该文件；
+   - **打开预览（Open Preview）**：在 Antigravity 侧边栏直接预览文件。
 
-也可以随时手动呼出，例如对 agy 说：
-- 「用文件卡片展示一下 README.md」
-- 「把刚才改过的几个文件用卡片列出来」
+你也可以随时手动要求它展示卡片：
 
-## 目录结构
+- *“把 `README.md` 和 `package.json` 用文件卡片列出来”*
+- *“把刚才修改过的几个文件做成可点击的文件卡片”*
+
+## 项目结构
 
 ```text
 file-cards/
 ├── plugin.json          # Antigravity 插件清单
-├── mcp_config.json      # MCP 服务入口（指向零依赖的 dist/server.mjs）
+├── mcp_config.json      # 指向 dist/server.mjs 的 MCP 服务配置
 ├── rules/
-│   └── AGENTS.md        # 全局触发规则
+│   └── AGENTS.md        # 内置规则：指导 Agent 何时展示文件卡片
 ├── assets/
 │   └── logo.svg         # 插件图标
 ├── dist/
@@ -74,22 +97,29 @@ file-cards/
 │   └── app.html         # 预打包的单文件 MCP App 前端页面
 ├── server.mjs           # MCP 服务端源码
 ├── ui-src/
-│   ├── app.js           # MCP App 前端交互源码
-│   └── template.html    # HTML 与自适应主题样式模板
-└── build-ui.mjs         # esbuild 打包脚本（同时构建前端与服务端）
+│   ├── app.js           # MCP App 前端逻辑（@modelcontextprotocol/ext-apps）
+│   └── template.html    # HTML 与自适应主题 CSS 模板
+└── build-ui.mjs         # UI 与服务端 esbuild 构建脚本
 ```
 
-## 二次开发 / 自定义
+## 二次开发与自定义
 
-如果你想修改按钮文案、样式或增减按钮：
+如果你想修改按钮文案、卡片样式或交互逻辑：
 
 ```bash
 npm install
 npm run build:ui
 ```
 
-运行 `npm run build:ui` 会重新打包 `dist/app.html` 和 `dist/server.mjs`。
+执行 `npm run build:ui` 会重新打包生成 `dist/app.html` 和 `dist/server.mjs`。
+
+## 卸载方式
+
+```bash
+agy plugin disable file-cards
+agy plugin uninstall file-cards
+```
 
 ## 开源协议
 
-本项目基于 [MIT License](./LICENSE) 开源 © 2026 lishi-J。
+本项目基于 **[MIT License](LICENSE)** 协议开源，详见 [LICENSE](LICENSE) 文件。
