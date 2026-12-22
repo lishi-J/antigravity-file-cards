@@ -32,7 +32,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 10px 12px;
+        padding: 9px 12px;
         border-radius: 10px;
         background: var(--color-background-secondary, rgba(255, 255, 255, 0.04));
         border: 1px solid var(--color-border-primary, rgba(255, 255, 255, 0.1));
@@ -43,22 +43,31 @@
         border-color: var(--color-border-secondary, rgba(255, 255, 255, 0.2));
       }
 
+      .file-card.is-missing .file-name {
+        color: var(--color-text-secondary, #9ca3af);
+      }
+
       .file-left {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         min-width: 0;
         flex: 1;
       }
 
       .file-icon {
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
         border-radius: 7px;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        background: var(--color-background-info, rgba(96, 165, 250, 0.12));
+        color: var(--color-text-info, #60a5fa);
+      }
+
+      .file-card.is-missing .file-icon {
         background: var(--color-background-tertiary, rgba(255, 255, 255, 0.06));
         color: var(--color-text-secondary, #9ca3af);
       }
@@ -68,27 +77,76 @@
         height: 16px;
       }
 
-      .file-meta {
-        min-width: 0;
-        flex: 1;
-      }
-
       .file-name {
+        appearance: none;
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        font-family: inherit;
         font-size: 13.5px;
         font-weight: 600;
         color: var(--color-text-primary, #f3f4f6);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        text-align: left;
+        cursor: pointer;
+        min-width: 0;
       }
 
-      .file-desc {
-        font-size: 12px;
+      .file-name:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .badge-moved {
+        flex-shrink: 0;
+        font-size: 11px;
+        line-height: 1;
+        padding: 3px 6px;
+        border-radius: 5px;
         color: var(--color-text-secondary, #9ca3af);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        margin-top: 2px;
+        background: var(--color-background-tertiary, rgba(255, 255, 255, 0.08));
+        border: 1px solid var(--color-border-primary, rgba(255, 255, 255, 0.1));
+      }
+
+      .copy-btn {
+        appearance: none;
+        background: transparent;
+        border: none;
+        padding: 4px;
+        border-radius: 5px;
+        color: var(--color-text-secondary, #9ca3af);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        opacity: 0;
+        transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+      }
+
+      .file-card:hover .copy-btn,
+      .copy-btn:focus-visible,
+      .copy-btn.copied {
+        opacity: 0.75;
+      }
+
+      .copy-btn:hover {
+        opacity: 1;
+        background: var(--color-background-tertiary, rgba(255, 255, 255, 0.08));
+        color: var(--color-text-primary, #f3f4f6);
+      }
+
+      .copy-btn.copied {
+        opacity: 1;
+        color: var(--color-text-success, #34d399);
+      }
+
+      .copy-btn svg {
+        width: 13px;
+        height: 13px;
       }
 
       .file-actions {
@@ -152,6 +210,9 @@
         .file-actions {
           justify-content: flex-end;
           flex-wrap: wrap;
+        }
+        .copy-btn {
+          opacity: 0.65;
         }
       }
     </style>

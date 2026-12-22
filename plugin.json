@@ -1,7 +1,7 @@
 {
   "name": "file-cards",
   "displayName": "File Cards",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "logo": "assets/logo.svg",
   "description": "Render interactive file cards inline in Antigravity chat results with one-click Reveal in File Explorer / Finder and Open Preview buttons.",
   "author": {

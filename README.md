@@ -1,95 +1,82 @@
 <div align="center">
+  <img src="assets/logo.svg" width="96" height="96" alt="Antigravity File Cards Logo" />
+  <h1>Antigravity File Cards</h1>
+  <p><strong>Inline interactive file cards for Google Antigravity — one-click Reveal in File Explorer / Finder and Preview.</strong></p>
 
-<img src="assets/logo.svg" width="96" height="96" alt="Antigravity File Cards Logo">
+  <p>
+    <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Google%20Antigravity-Plugin-4285F4?style=flat-square&logo=google&logoColor=white" alt="Google Antigravity Plugin" /></a>
+    <img src="https://img.shields.io/badge/AGY-MCP%20App-6366F1?style=flat-square" alt="AGY MCP App" />
+    <img src="https://img.shields.io/badge/Version-1.1.0-0EA5E9?style=flat-square" alt="Version 1.1.0" />
+    <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 18+" />
+    <img src="https://img.shields.io/badge/Dependencies-Zero-F59E0B?style=flat-square" alt="Zero Dependencies" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-34d399?style=flat-square" alt="License: MIT" /></a>
+  </p>
 
-# Antigravity File Cards
-
-**An MCP App plugin for Google Antigravity that renders inline interactive file cards with one-click Reveal in Explorer / Finder and Open Preview.**
-
-[![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-Plugin-4285F4?style=flat-square&logo=google&logoColor=white)](https://antigravity.google)
-[![AGY MCP App](https://img.shields.io/badge/AGY-MCP%20App%20%2B%20Rule-818cf8?style=flat-square)](https://antigravity.google/docs/plugins)
-[![License: MIT](https://img.shields.io/badge/License-MIT-34d399?style=flat-square)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![Install](https://img.shields.io/badge/Install-Zero%20Dependencies-ec4899?style=flat-square)](#installation)
-[![Version](https://img.shields.io/badge/Version-1.0.0-6366f1?style=flat-square)](plugin.json)
-
-**English** · [简体中文](README.zh-CN.md)
-
+  <p><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
-
----
 
 ## Overview
 
-When **Google Antigravity** creates or modifies deliverables (Markdown reports, scripts, documents, source files), clicking regular file links opens Antigravity's built-in diff or code viewer. Often you simply want to jump straight to the file in **Windows File Explorer**, **macOS Finder**, or your **Linux file manager** to send, inspect, or open its folder.
-
-**Antigravity File Cards** (`file-cards`) solves this natively using Antigravity's **MCP Apps** (`text/html;profile=mcp-app`) and a bundled global rule (`rules/AGENTS.md`) — rendering sleek, theme-aware interactive cards right inside chat responses.
+When Google Antigravity creates or modifies files (reports, docs, scripts, source files), clicking normal file links opens Antigravity's built-in diff/code preview. **Antigravity File Cards** is a lightweight **MCP App** plugin that renders clean, single-row interactive file cards directly in chat results so you can jump straight to your OS file manager or open a preview in one click.
 
 ## Features
 
-- **Inline Interactive File Cards**: Renders clean, light/dark theme-aware file cards directly in Antigravity chat results via `show_file_cards`.
-- **One-Click Reveal in File Explorer / Finder**: Highlights the exact file in your native OS file manager.
-- **One-Click Open Preview**: Opens the file in Antigravity's side pane (`com.google.antigravity/toggle-aux-pane`), with automatic fallback to the OS default app when needed.
-- **Automatic Trigger via Bundled Rule**: Ships with `rules/AGENTS.md` so Antigravity automatically displays file cards whenever key deliverable files are created, modified, or located.
-- **Zero-Dependency Install**: Pre-bundled `dist/server.mjs` and single-file `dist/app.html` — install and use immediately without running `npm install`.
+- **Clean Single-Row Inline Cards**: Automatically matches Antigravity's light and dark themes with zero clutter and no pop-up toasts.
+- **Auto Bilingual UI (`zh` / `en`)**: Automatically follows Antigravity's host locale (`打开所在文件夹 / 打开预览` in Chinese, `Reveal in Folder / Preview` in English).
+- **One-Click Reveal in File Manager**: Highlights the exact file in Windows File Explorer (`explorer.exe /select`), macOS Finder (`open -R`), or Linux file manager (`xdg-open`).
+- **Quick Filename & Copy Actions**: Click the filename directly to open preview, or hover to reveal a subtle one-click copy-path icon.
+- **Missing File Handling**: Detects moved or deleted files in older chats, shows a subtle `Moved` badge, and falls back to opening the parent folder.
+- **Zero-Dependency Install**: Pre-bundled `dist/server.mjs` and `dist/app.html` — just clone and use with Node.js 18+, no `npm install` needed.
+- **Automatic Trigger via Bundled Rule**: Includes `rules/AGENTS.md` so Antigravity renders file cards automatically whenever key deliverable files are created or modified.
 
-## Cross-Platform Behavior
+## Platform Support
 
-| Platform | Reveal in Folder Action | Preview Action |
-| :--- | :--- | :--- |
-| **Windows** | `explorer.exe /select,"<file>"` (highlights exact file) | Antigravity side pane preview (fallback: OS default app) |
-| **macOS** | `open -R "<file>"` (reveals exact file in Finder) | Antigravity side pane preview (fallback: OS default app) |
-| **Linux** | `xdg-open "<parent-dir>"` (opens containing folder) | Antigravity side pane preview (fallback: OS default app) |
+| Platform | Reveal in Folder | Open Preview | Requirements |
+| :--- | :--- | :--- | :--- |
+| **Windows** | `explorer.exe /select,"<file>"` | Antigravity side pane (fallback: default app) | Node.js 18+ |
+| **macOS** | `open -R "<file>"` | Antigravity side pane (fallback: default app) | Node.js 18+ |
+| **Linux** | `xdg-open "<parent-dir>"` | Antigravity side pane (fallback: default app) | Node.js 18+ |
 
-## Installation
+## Installation & Quick Start
 
-> Requires **Google Antigravity** (Desktop App / IDE / CLI) and **Node.js >= 18**.
+Clone directly into your Antigravity global plugins directory:
 
-### Option 1: Antigravity CLI (Recommended)
-
-```bash
-agy plugin install https://github.com/lishi-J/antigravity-file-cards
-```
-
-### Option 2: Manual Git Clone (Zero-Dependency)
-
-**Windows (PowerShell):**
+### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/lishi-J/antigravity-file-cards.git "$env:USERPROFILE\.gemini\config\plugins\file-cards"
 ```
 
-**macOS / Linux:**
+### macOS / Linux
 
 ```bash
 git clone https://github.com/lishi-J/antigravity-file-cards.git ~/.gemini/config/plugins/file-cards
 ```
 
-Antigravity discovers newly installed plugins automatically on the next turn. Restart the desktop app if you want it to appear immediately under **Customizations → Plugins**.
+Antigravity automatically discovers and loads the plugin on the next turn (restart the desktop app if you want it to appear immediately in **Plugins → Installed**).
 
-## Usage
+### Quick Usage
 
-Once installed, **File Cards** works automatically:
+- Normal workflow: ask Antigravity to generate or modify any report, doc, script, or code file — interactive file cards appear automatically at the end of the reply.
+- Manual trigger: ask *"Show file cards for README.md and package.json"* at any time.
 
-1. Ask Antigravity to create, edit, or generate any report, document, script, or source file.
-2. At the end of the task, Antigravity automatically invokes `show_file_cards` to render inline file cards.
-3. Click:
-   - **Reveal in Folder（打开所在文件夹）** — jump straight to the file in File Explorer / Finder.
-   - **Open Preview（打开预览）** — open the file in Antigravity's side pane preview.
+### Development / Customizing
 
-You can also trigger it manually at any time:
+```bash
+npm install
+npm run build:ui
+```
 
-- *"Show file cards for `README.md` and `package.json`"*
-- *"List the files we just modified as clickable file cards"*
+`npm run build:ui` rebuilds both `dist/app.html` and `dist/server.mjs`.
 
 ## Project Structure
 
 ```text
 file-cards/
 ├── plugin.json          # Antigravity plugin manifest
-├── mcp_config.json      # MCP server entry pointing to dist/server.mjs
+├── mcp_config.json      # MCP server entry (dist/server.mjs)
 ├── rules/
-│   └── AGENTS.md        # Bundled rule instructing Antigravity when to show cards
+│   └── AGENTS.md        # Global rule instructing Antigravity when to show cards
 ├── assets/
 │   └── logo.svg         # Plugin icon
 ├── dist/
@@ -102,24 +89,20 @@ file-cards/
 └── build-ui.mjs         # esbuild bundler for both UI and server
 ```
 
-## Development & Customizing
-
-If you want to tweak button labels, card styles, or server behavior:
-
-```bash
-npm install
-npm run build:ui
-```
-
-`npm run build:ui` rebuilds both `dist/app.html` and `dist/server.mjs`.
-
 ## Uninstall
 
+Disable or uninstall from Antigravity's **Plugins → Installed** page, or remove the plugin folder directly:
+
+```powershell
+# Windows (PowerShell)
+Remove-Item -Recurse -Force "$env:USERPROFILE\.gemini\config\plugins\file-cards"
+```
+
 ```bash
-agy plugin disable file-cards
-agy plugin uninstall file-cards
+# macOS / Linux
+rm -rf ~/.gemini/config/plugins/file-cards
 ```
 
 ## License
 
-This project is licensed under the **[MIT License](LICENSE)** — see the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE) © 2026 lishi-J
