@@ -1,5 +1,8 @@
 # Antigravity File Cards（文件快捷卡片插件）
 
+[![Built with Google Antigravity](https://img.shields.io/badge/Built%20with-Google%20Antigravity-4285F4?logo=google&logoColor=white)](https://antigravity.google/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 一个为 **Google Antigravity** 打造的 **MCP App** 插件：在 agy 输出结果时，直接在对话中内嵌渲染美观的**交互式文件卡片**，右侧提供 **「📁 打开所在文件夹」** 和 **「打开预览」** 快捷按钮，让你一键直达 Windows 文件资源管理器 / macOS Finder，无需每次都被迫跳进内置 Diff 对比视图。

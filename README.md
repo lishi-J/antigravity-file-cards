@@ -1,5 +1,8 @@
 # Antigravity File Cards
 
+[![Built with Google Antigravity](https://img.shields.io/badge/Built%20with-Google%20Antigravity-4285F4?logo=google&logoColor=white)](https://antigravity.google/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 An **MCP App** plugin for **Google Antigravity** that renders interactive file cards inline in chat results — giving you one-click buttons to **reveal files directly in Windows File Explorer / macOS Finder / Linux file manager** or **open preview**, instead of being forced into Antigravity's built-in diff view every time.
