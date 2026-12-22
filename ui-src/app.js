@@ -54,9 +54,9 @@ function setLocale(rawLocale) {
 
 function fileIconSvg(isDirectory) {
   if (isDirectory) {
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.7 0 1.3.3 1.7.9l1 1.2c.4.5 1 .9 1.7.9h5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z" fill="currentColor" fill-opacity="0.14"/></svg>`;
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.7 0 1.3.3 1.7.9l1 1.2c.4.5 1 .9 1.7.9h5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z"/></svg>`;
   }
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8.5L14.5 3Z" fill="currentColor" fill-opacity="0.12"/><path d="M14 3v4.5A1.5 1.5 0 0 0 15.5 9H19"/><path d="M9 13h6"/><path d="M9 16.5h4"/></svg>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8.5L14.5 3Z"/><path d="M14 3v4.5A1.5 1.5 0 0 0 15.5 9H19"/><path d="M9 13h6"/><path d="M9 16.5h4"/></svg>`;
 }
 
 const folderBtnSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h3.8a2 2 0 0 1 1.5.7l1.2 1.4a2 2 0 0 0 1.5.7H19a2 2 0 0 1 2 2v1"/><path d="M3 10h16.5a1.5 1.5 0 0 1 1.45 1.88l-1.35 5.2A2 2 0 0 1 17.66 19H5a2 2 0 0 1-2-2v-7Z"/></svg>`;
