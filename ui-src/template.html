@@ -171,12 +171,12 @@
       }
 
       .btn:hover:not(:disabled) {
-        background: var(--color-background-primary, rgba(255, 255, 255, 0.12));
-        border-color: var(--color-border-secondary, rgba(255, 255, 255, 0.28));
+        background: color-mix(in srgb, var(--color-text-primary, #ffffff) 9%, transparent);
+        border-color: var(--color-border-secondary, rgba(255, 255, 255, 0.24));
       }
 
       .btn:active:not(:disabled) {
-        opacity: 0.8;
+        background: color-mix(in srgb, var(--color-text-primary, #ffffff) 14%, transparent);
       }
 
       .btn:disabled {
