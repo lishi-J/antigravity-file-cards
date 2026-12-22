@@ -1,0 +1,21 @@
+{
+  "name": "file-cards",
+  "displayName": "File Cards",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "description": "Render interactive file cards inline in Antigravity chat results with one-click Reveal in File Explorer / Finder and Open Preview buttons.",
+  "author": {
+    "name": "lishi-J",
+    "url": "https://github.com/lishi-J"
+  },
+  "homepage": "https://github.com/lishi-J/antigravity-file-cards",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lishi-J/antigravity-file-cards"
+  },
+  "suggestedPrompts": [
+    "Show file cards for the files I just modified",
+    "Display a file card for README.md in this project",
+    "List the latest generated reports as clickable file cards"
+  ]
+}
