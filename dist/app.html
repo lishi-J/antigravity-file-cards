@@ -171,12 +171,24 @@
       }
 
       .btn:hover:not(:disabled) {
-        background: color-mix(in srgb, var(--color-text-primary, #ffffff) 9%, transparent);
-        border-color: var(--color-border-secondary, rgba(255, 255, 255, 0.24));
+        background: color-mix(
+          in srgb,
+          var(--color-background-tertiary, rgba(255, 255, 255, 0.06)) 88%,
+          var(--color-text-primary, #ffffff) 12%
+        );
+        border-color: color-mix(
+          in srgb,
+          var(--color-border-primary, rgba(255, 255, 255, 0.14)) 70%,
+          var(--color-text-primary, #ffffff) 30%
+        );
       }
 
       .btn:active:not(:disabled) {
-        background: color-mix(in srgb, var(--color-text-primary, #ffffff) 14%, transparent);
+        background: color-mix(
+          in srgb,
+          var(--color-background-tertiary, rgba(255, 255, 255, 0.06)) 80%,
+          var(--color-text-primary, #ffffff) 20%
+        );
       }
 
       .btn:disabled {
